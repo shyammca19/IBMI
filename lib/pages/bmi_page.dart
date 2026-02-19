@@ -2,8 +2,11 @@ import 'dart:math';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:ibmi/utils/calculator.dart';
 import 'package:ibmi/widgets/info_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'dart:developer' as developer;
 
 class BmiPage extends StatefulWidget {
   const BmiPage({super.key});
@@ -70,6 +73,7 @@ class _BmiPageState extends State<BmiPage> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               CupertinoButton(
+                key: const Key('age_minus'),
                 child: Icon(CupertinoIcons.minus, color: Colors.red),
                 onPressed: () {
                   setState(() {
@@ -78,6 +82,7 @@ class _BmiPageState extends State<BmiPage> {
                 },
               ),
               CupertinoButton(
+                key: const Key('age_plus'),
                 child: Icon(CupertinoIcons.plus, color: Colors.blue),
                 onPressed: () {
                   setState(() {
@@ -115,6 +120,7 @@ class _BmiPageState extends State<BmiPage> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               CupertinoButton(
+                key: const Key('weight_minus'),
                 child: Icon(CupertinoIcons.minus, color: Colors.red),
                 onPressed: () {
                   setState(() {
@@ -123,6 +129,7 @@ class _BmiPageState extends State<BmiPage> {
                 },
               ),
               CupertinoButton(
+                key: const Key('weight_plus'),
                 child: Icon(CupertinoIcons.plus, color: Colors.blue),
                 onPressed: () {
                   setState(() {
@@ -139,7 +146,7 @@ class _BmiPageState extends State<BmiPage> {
 
   Widget _heightSelectContainer() {
     return InfoCard(
-      height: _deviceHeight! * 0.15,
+      height: _deviceHeight! * 0.18,
       width: _deviceWidth! * 0.90,
       child: Column(
         mainAxisSize: MainAxisSize.max,
@@ -204,10 +211,12 @@ class _BmiPageState extends State<BmiPage> {
     return Container(
       height: _deviceHeight! * 0.07,
       child: CupertinoButton.filled(
+        key: Key('calculate_bmi'),
         onPressed: () {
           if (_height > 0 && _weight > 0 && _age > 0) {
-            double bmi = 703 * (_weight / pow(_height, 2));
+            //double bmi = 703 * (_weight / pow(_height, 2));
             //print(bmi);
+            double bmi = calculateBmi(_height, _weight);
             _showResultDialog(bmi);
           }
         },
@@ -254,6 +263,8 @@ class _BmiPageState extends State<BmiPage> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('bmi_date', DateTime.now().toString());
     await prefs.setStringList('bmi_data', <String>[bmi, status]);
-    print("result saved");
+    //print("BMI Result Saved");
+    //developer.log('[ANSI color code][your text][ANSI reset code]');
+    developer.log("\x1B[32mBMI Result Saved\x1B[0m");
   }
 }
